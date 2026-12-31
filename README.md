@@ -4,6 +4,8 @@ Finds the cheapest and most comfortable trip from Torino or Milano, counting fli
 
 **Start:** double-click `Start.command`. It opens http://localhost:4173. Keep the small window open while you use it. Needs Node.js 20 or newer.
 
+**As a website:** GitHub Pages can serve this folder as it is (Settings, Pages, branch `main`, folder `/`). Searches then run in the visitor's browser with live prices, and tracked trips stay in that browser.
+
 **On your phone:** double-click `Start for phone.command` instead, then open the address it shows on a phone on the same Wi-Fi. The address ends in a private code. If macOS asks whether Node may accept incoming connections, choose Allow.
 
 **Edit transfer costs or add cities:** `lib/places.mjs`
