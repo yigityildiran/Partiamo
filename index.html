@@ -206,7 +206,7 @@ addEventListener('popstate',async()=>{await show(fromHash());if(page==='trips'&&
 // ---- search form
 const defaults=()=>{let y=+today.slice(0,4);if(today>`${y}-03-10`)y++;const near=D(`${y}-02-25`)-D(today)<120*864e5;return{home:'TO',from:near?`${y}-02-25`:plus(today,21),to:near?`${y}-03-31`:plus(today,56),nights:[2,3],outDays:[4,5],inDays:[0],pax:1,bag:false,mix:true,airports:['TRN','MXP','BGY','LIN'],dests:[]}};
 function loadSpec(){let s;try{s=JSON.parse(localStorage.spec)}catch{}S={...defaults(),...s};if(S.from<today){const d=defaults();S.from=d.from;S.to=d.to}}
-const keep=()=>{localStorage.spec=JSON.stringify(S)},name=id=>places.find(p=>p.id===id)?.name||id[0].toUpperCase()+id.slice(1),opts=n=>Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');
+const keep=()=>{try{localStorage.spec=JSON.stringify(S)}catch{}},name=id=>places.find(p=>p.id===id)?.name||id[0].toUpperCase()+id.slice(1),opts=n=>Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');
 const lenAt=()=>LEN.findIndex(p=>same(S.outDays,p[1])&&same(S.inDays,p[2])&&S.nights[0]===p[3]&&S.nights[1]===p[4]);
 const tog=(k,v,label,on,aria='')=>`<button type="button" class="tog" data-k="${k}" data-v="${v}" ${aria&&`aria-label="${aria}" title="${aria}"`} aria-pressed="${on}">${label}</button>`;
 function drawForm(){
