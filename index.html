@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#232548">
+<title>Partiamo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='23' fill='%23232548'/><g transform='translate(17 17) scale(.66)'><path transform='translate(-2 2)' d='M88 12 12 42 44 56 58 88Z' stroke-width='9' stroke-linejoin='round' fill='%23F3E3E2' stroke='%23F3E3E2'/><circle cx='68' cy='29' r='7.500' fill='%23232548'/></g></svg>">
+<style>
+@font-face{font-family:"Nunito Sans";src:url(/fonts/latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Nunito Sans";src:url(/fonts/latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{color-scheme:dark;--navy:#232548;--lift:#2F3162;--ink:#17182F;--cream:#F3E3E2;--mut:#BDB4C4;--inkmut:#5B5870;--line:rgb(243 227 226/.18);--inkline:rgb(23 24 47/.16);--f:#F3E3E2;--b:#A897B4;--l:#6D70A8;--g:#46497F;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--navy)}
+body{margin:0;min-height:100vh;position:relative;color:var(--cream);font:16px/1.5 "Avenir Next",Avenir,"Nunito Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}ol,ul{list-style:none;padding:0}b,h1,h2,h3{font-weight:600}[hidden]{display:none!important}a{color:inherit}
+.wrap{max-width:1128px;margin:0 auto;padding:0 24px}
+.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.45}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:600;letter-spacing:-.035em;text-decoration:none;line-height:1}.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:24px}.nav button{border:0;background:none;padding:8px 0;color:var(--mut)}.nav button:hover{color:var(--cream)}
+/* the plane and its string */
+#air{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:8}
+#string{fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.62}
+/* start page */
+#stage{height:clamp(190px,40vh,380px)}
+#home h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.03em;margin-bottom:22px;text-wrap:balance;transition:opacity .25s}
+#ideas{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:44px;align-items:baseline;min-height:30px;transition:opacity .25s}
+#ideas button{border:0;background:none;padding:4px 0;border-bottom:1px solid var(--line)}#ideas button:hover,#ideas button[aria-pressed=true]{border-color:var(--cream)}
+.leaving #home h1,.leaving #ideas,.leaving .filt{opacity:0}
+#home{padding-bottom:48px}
+/* search bar */
+.search{position:relative;z-index:6}
+.main-f{display:grid;grid-template-columns:minmax(0,1fr) 148px 148px 178px 82px 128px;background:var(--cream);color:var(--ink);border-radius:12px;color-scheme:light}
+.main-f>div{position:relative;min-width:0;padding:11px 0 9px 16px}.main-f>div+div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--inkline)}
+.main-f>div:focus-within{box-shadow:inset 0 -3px 0 var(--ink)}.main-f>.where:focus-within{border-radius:12px 0 0 12px}.many .main-f>.where:focus-within{border-radius:12px 12px 0 0}
+.lab{display:block;font-size:13px;line-height:1.3;color:var(--inkmut)}
+.main-f :is(input,select){width:100%;height:32px;border:0;background:none;padding:0;font-weight:600;outline:0;border-radius:0}
+.main-f input[type=date]{padding-right:10px}
+.main-f select{appearance:none;padding-right:26px;text-overflow:ellipsis;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='m1 1.5 5 5 5-5' fill='none' stroke='%235B5870' stroke-width='1.6' stroke-linecap='round'/></svg>") no-repeat right 12px center/10px}
+.chips{display:flex;align-items:center;gap:6px}.chipbox:empty{display:none}.chipbox{display:flex;gap:6px;max-width:78%;overflow-x:auto;scrollbar-width:none;flex:none}.chips input{flex:1 1 60px;min-width:0;width:auto}.chips input::placeholder{color:var(--inkmut);font-weight:400;opacity:1}
+.chip{flex:none;height:30px;border:0;border-radius:6px;background:var(--navy);color:var(--cream);padding:0 10px;font-weight:600;white-space:nowrap}
+.many .main-f{grid-template-columns:1fr 1fr 1.2fr .6fr 128px}.many .main-f>.where{grid-column:1/-1;border-bottom:1px solid var(--inkline)}.many .main-f>.where+div::before{display:none}.many .chipbox{flex-wrap:wrap}.many .go{border-radius:0 0 12px 0}
+.go{border:0;border-radius:0 12px 12px 0;background:var(--ink);color:var(--cream);font-weight:600;font-size:17px;box-shadow:inset 0 0 0 1px rgb(243 227 226/.22);transition:background .2s}.go:hover{background:#0e0f22}.go:disabled{cursor:default;color:var(--mut)}.go:focus-visible{outline-offset:-6px}
+.sug{position:absolute;z-index:20;left:0;top:calc(100% + 8px);width:min(420px,calc(100vw - 32px));padding:6px;background:var(--cream);border-radius:10px;box-shadow:0 14px 40px rgb(10 10 30/.45);max-height:310px;overflow:auto}
+.sug li{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:6px;cursor:pointer}.sug .mut{color:var(--inkmut)}.sug li[aria-selected=true],.sug li[data-i]:hover{background:rgb(35 37 72/.1)}
+.filt{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px;align-items:center;transition:opacity .25s}.filt>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.filt .lab{color:var(--mut);font-size:15px}
+.togs{display:flex;flex-wrap:wrap;gap:4px 16px}
+.tog{border:0;background:none;padding:5px 0;display:flex;align-items:center;gap:8px;color:var(--mut)}.tog:hover,.tog[aria-pressed=true]{color:var(--cream)}
+.tog::before{content:"";width:17px;height:17px;border:1.5px solid currentColor;border-radius:4px;flex:none}.tog[aria-pressed=true]::before{background:var(--cream) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='m2.5 6.300 2.400 2.400 4.600-5.200' fill='none' stroke='%23232548' stroke-width='1.900' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/13px no-repeat}
+#home2 .tog::before{border-radius:50%}#home2 .tog[aria-pressed=true]::before{background:radial-gradient(circle,var(--cream) 0 4px,#0000 4.6px)}
+.pair{display:flex;gap:8px;align-items:center}.filt select,.pair input{height:36px;border:1px solid var(--line);border-radius:6px;background:var(--lift);padding:0 10px}.pair input{flex:1;min-width:0;height:44px}
+#say:not(:empty){padding-top:14px}
+.fbar{display:none}.trips .fbar{display:block;margin-top:10px}.fbar .txt{font-weight:400;color:var(--mut);text-decoration:none}.fbar .txt:hover{color:var(--cream)}.trips .filt{margin-top:8px}.sum{display:none}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--cream);color:var(--ink);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}.btn:hover{opacity:.9}.btn:disabled{opacity:.55;cursor:default}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.txt{border:0;background:none;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-align:left}
+/* results */
+#strip{height:0;overflow:hidden;transition:height .7s var(--ease)}#strip.on{height:170px}#ends{display:none;justify-content:space-between;gap:16px;margin-bottom:26px}#strip.on+#ends{display:flex}#ends span:not(#lmsg){font-weight:600;white-space:nowrap}#lmsg{color:var(--mut);text-align:center}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;padding:40px 0 30px}.head h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.04em;margin-bottom:8px;text-wrap:balance}
+.sort{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.sort button{border:0;background:none;padding:10px 16px;color:var(--mut)}.sort button+button{border-left:1px solid var(--line)}.sort button:hover{color:var(--cream)}.sort button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:600}.sort :focus-visible{outline-offset:-4px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-areas:"a d" "z d";grid-template-rows:auto 1fr;gap:0 44px}.a{grid-area:a}.z{grid-area:z}#detail{grid-area:d;position:relative;scroll-margin-top:60px}
+section{padding-top:52px}section>h2{font-size:25px;letter-spacing:-.025em;line-height:1.2;margin-bottom:6px}section>p{max-width:62ch;margin-bottom:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--mut);padding-bottom:12px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--c)}.f{--c:var(--f)}.b{--c:var(--b)}.l{--c:var(--l)}.g{--c:var(--g)}
+.rank{border-top:1px solid var(--line)}.rank li{border-bottom:1px solid var(--line)}
+.r{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:22px minmax(0,1.15fr) minmax(0,1.25fr) auto;gap:2px 16px;align-items:center;padding:13px 12px 13px 10px;line-height:1.35}
+@media(hover:hover){.r:not([aria-pressed=true]):hover{background:rgb(243 227 226/.05)}}.r[aria-pressed=true]{background:var(--lift);box-shadow:inset 3px 0 0 var(--cream)}.r:focus-visible{outline-offset:-3px}
+.n{color:var(--mut);grid-row:span 2}.w,.m{grid-row:span 2}.w b,.w span,.m>span{display:block}.p{text-align:right;font-size:18px}.c{grid-column:4;grid-row:2;text-align:right;color:var(--mut)}.r .p{grid-column:4;grid-row:1}
+@media(min-width:621px){.big .r{grid-template-columns:22px minmax(0,1fr) minmax(0,1.7fr) auto}}.big .w b{font-size:24px;letter-spacing:-.025em}.big .p{font-size:24px;letter-spacing:-.025em}.big .r{padding-top:17px;padding-bottom:17px}
+.r .m .bar{display:flex;gap:2px;height:10px;margin-bottom:6px}.bar i{background:var(--c);height:100%;min-width:3px}.bar i:first-child{border-radius:2px 0 0 2px}.bar i:last-child{border-radius:0 2px 2px 0}.m .sm{font-size:13px}
+.none{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:14px 12px 14px 48px}
+.a>.txt,.z .txt{margin-top:12px}
+/* the price tag */
+.cord{position:absolute;width:100px;right:-16px;top:-39px;color:var(--cream);opacity:.75;z-index:2;pointer-events:none}
+.tag{background:var(--cream);color:var(--ink);border-radius:12px;padding:26px 26px 20px;clip-path:polygon(0 0,calc(100% - 58px) 0,100% 58px,100% 100%,0 100%);-webkit-mask:radial-gradient(circle 9px at calc(100% - 42px) 40px,#0000 96%,#000);mask:radial-gradient(circle 9px at calc(100% - 42px) 40px,#0000 96%,#000)}
+.stick{position:sticky;top:40px}.tag.in{animation:in .4s var(--ease)}@keyframes in{from{opacity:.2;transform:translateY(12px)}}
+.tag .mut{color:var(--inkmut)}.tag header{padding-right:46px}.tag h2{font-size:28px;letter-spacing:-.035em;line-height:1.1;margin-bottom:3px}.price{font-size:46px;font-weight:600;letter-spacing:-.05em;line-height:1;margin:18px 0 5px}
+.tag h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;margin-top:22px;padding-top:14px;border-top:1px solid var(--inkline)}
+.tag h3 .sm{font-weight:400}.legs{margin-top:8px;font-size:15px;line-height:1.4}.legs li{display:grid;grid-template-columns:58px 1fr auto;gap:0 14px}.legs b{white-space:nowrap}
+.legs .go{all:unset;display:grid;grid-template-columns:1fr auto;gap:12px;margin-left:58px;padding:5px 0 5px 14px;border-left:1.5px dashed rgb(23 24 47/.35);color:var(--inkmut);font-size:14px}.legs .fl{border-left:2.5px solid var(--ink);margin-left:57.500px;color:var(--ink)}.legs .go span:last-child{white-space:nowrap}
+sup{font-size:10px;line-height:0;margin-left:1px}
+.note{border-left:3px solid var(--ink);padding:2px 0 2px 12px;margin-top:20px}.why{margin-top:16px;color:var(--inkmut)}.why b{color:var(--ink)}
+.btns{display:grid;gap:8px;margin-top:20px}.tag .btn{background:var(--ink);color:var(--cream)}.tag .btn.line{background:none;color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.links{display:flex;justify-content:space-between;gap:2px 18px;flex-wrap:wrap;padding-top:10px}.flash{font-weight:600;padding-bottom:14px}
+/* dates */
+.sc{overflow:auto;max-height:460px;padding:3px}.cal{border-collapse:separate;border-spacing:4px;width:100%}.cal th{font-weight:400;font-size:14px;color:var(--mut);text-align:left;white-space:nowrap;padding:2px 8px 2px 0}.cal thead th{text-align:center;padding:2px}
+.cal button,.cal i{width:100%;min-width:64px;height:44px;border:0;border-radius:6px;display:grid;place-items:center;font-style:normal;font-weight:600}.cal i{color:var(--mut);font-weight:400;font-size:13px}.cal button:hover{filter:brightness(1.12)}.cal button[aria-pressed=true]{outline:2px solid var(--cream);outline-offset:1.5px}
+/* other airlines, tracked, about */
+.wide{border-top:1px solid var(--line);margin-top:56px;padding:36px 0 70px}.paste{display:grid;grid-template-columns:1fr 1.5fr;gap:20px 44px}ol.how,ol.how li{display:grid;gap:10px}ol.how{gap:20px}.acts{display:flex;gap:8px;flex-wrap:wrap}
+textarea{width:100%;height:80px;border:1.5px dashed var(--mut);border-radius:8px;background:none;padding:13px;resize:vertical}textarea::placeholder{color:var(--mut)}
+.page-t{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;line-height:1.1;padding:30px 0 10px}.list>*{border-bottom:1px solid var(--line)}.rowb{display:grid;grid-template-columns:1fr 1.6fr auto 110px;gap:2px 18px;align-items:center;padding:16px 0}.rowb .p{font-weight:600}
+dialog{border:0;border-radius:12px;background:var(--lift);color:var(--cream);max-width:560px;width:calc(100% - 32px);padding:28px}dialog::backdrop{background:rgb(14 15 34/.75)}dialog h2{font-size:25px;letter-spacing:-.03em;margin-bottom:12px}dialog p+p{margin-top:10px}dialog .lab{color:var(--mut);margin-bottom:6px}
+@media(max-width:980px){
+ .cols{display:block}.stick{position:relative;top:0!important}.main-f>.where:focus-within{border-radius:12px 12px 0 0}#detail{margin-top:56px;max-width:520px}.main-f,.many .main-f{grid-template-columns:1fr 1fr 1.2fr .6fr}.main-f>.where{grid-column:1/-1;border-bottom:1px solid var(--inkline)}.main-f>.where+div::before{display:none}.go,.many .go{grid-column:1/-1;min-height:52px;border-radius:0 0 12px 12px}
+ .paste{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .wrap{padding-left:16px;padding-right:16px}.nav{gap:16px}.logo{font-size:22px}#stage{height:200px}
+ .main-f,.many .main-f{grid-template-columns:1.5fr 1fr}.main-f>div:nth-child(2),.main-f>div:nth-child(3){border-bottom:1px solid var(--inkline)}.main-f>div:nth-child(4)::before{display:none}
+ .main-f>div{padding-left:14px}.main-f>.where~div:nth-child(2){grid-column:1}
+ .main-f{grid-template-columns:1fr 1fr!important}
+ .filt{gap:14px}.filt>div{display:block;width:100%}.filt .lab{margin-bottom:2px}.tog{padding:8px 0}
+ .trips .search:not(.open)>*:not(.sum):not(#say){display:none}.trips .search:not(.open) .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;border-radius:10px;background:var(--cream);color:var(--ink);padding:11px 14px;text-align:left;line-height:1.35}.sum b{display:block}.sum .mut{color:var(--inkmut)}.sum>span:last-child{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+ #strip.on{height:130px}.head{padding:30px 0 24px}.sort{width:100%}.sort button{flex:1;padding:10px 6px}
+ .r{grid-template-columns:18px minmax(0,1fr) auto;padding-left:8px;padding-right:6px;gap:2px 10px}.r .p,.c{grid-column:3}.r .m{grid-column:2/-1;grid-row:3;margin-top:6px}.n{align-self:start;grid-row:1}.big .n{padding-top:5px}
+ .none{padding-left:36px}.tag{padding:22px 18px 18px}.rowb{grid-template-columns:1fr auto}.cal button,.cal i{min-width:56px}.sm.key{gap:2px 14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 100 100"><mask id="hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="68" cy="29" r="6.5" fill="#000"/></mask><g mask="url(#hole)"><path transform="translate(-2 2)" d="M88 12 12 42 44 56 58 88Z" stroke-width="9" stroke-linejoin="round" fill="currentColor" stroke="currentColor"/></g></symbol></svg>
+<svg id="air" aria-hidden="true"><path id="string"/><g id="jet" transform="translate(-99 -99)"><svg x="-31" y="-31" width="62" height="62" color="#F3E3E2"><use href="#mark"/></svg></g></svg>
+<header class="wrap top"><a class="logo" href="#"><svg aria-hidden="true"><use href="#mark"/></svg>partiamo</a><nav class="nav"><button id="toTracked">Tracked trips</button><button id="toAbout">About prices</button></nav></header>
+
+<main id="home"><div class="wrap"><div id="stage"></div><h1>Flight, bus and ride into town, in one price.</h1><div id="slotHome"></div><div id="ideas"></div></div></main>
+
+<main id="trips" hidden><div class="wrap"><div id="slotTrips"></div><div id="strip"></div><div id="ends"></div><div id="out"></div></div></main>
+
+<main id="tracked" hidden><div class="wrap"><h1 class="page-t">Tracked trips</h1><div id="watches"></div></div></main>
+<dialog id="about" aria-labelledby="abt"></dialog>
+
+<form class="search" id="form">
+  <button type="button" class="sum" id="sum"></button>
+  <div class="main-f">
+    <div class="where"><label class="lab" for="where">Where to</label><div class="chips"><span class="chipbox" id="chips"></span><input type="text" id="where" role="combobox" aria-expanded="false" aria-controls="sug" autocomplete="off"></div><ul class="sug" id="sug" role="listbox" hidden></ul></div>
+    <div><label class="lab" for="from">Free from</label><input type="date" id="from"></div>
+    <div><label class="lab" for="to">Free until</label><input type="date" id="to"></div>
+    <div><label class="lab" for="len">How long</label><select id="len"></select></div>
+    <div><label class="lab" for="pax">People</label><select id="pax"></select></div>
+    <button class="go" id="go">Search</button>
+  </div>
+  <div class="fbar"><button type="button" class="txt sm" id="moreBtn" aria-controls="filt"></button></div>
+  <div class="filt" id="filt">
+    <div class="days" hidden><span class="lab">Leave on</span><div class="togs" id="outDays"></div></div>
+    <div class="days" hidden><span class="lab">Come back on</span><div class="togs" id="inDays"></div></div>
+    <div class="days" hidden><span class="lab">Nights, from and to</span><div class="pair"><select id="n0" aria-label="Fewest nights"></select><select id="n1" aria-label="Most nights"></select></div></div>
+    <div><span class="lab">Starting from</span><div class="togs" id="home2"></div></div>
+    <div><span class="lab">Airports</span><div class="togs" id="aps"></div></div>
+    <div><span class="lab">Extras</span><div class="togs" id="extras"></div></div>
+  </div>
+  <div id="say" class="sm" role="status" aria-live="polite"></div>
+</form>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=x=>'€'+(Math.abs(x)>=1000?Math.round(x).toLocaleString('en'):x.toFixed(2)),eu0=x=>'€'+Math.round(x);
+const D=s=>new Date(s.slice(0,10)+'T12:00Z'),fd=(s,o)=>D(s).toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',...o}).replace(',',''),hm=s=>s.slice(11,16);
+const span=(a,b)=>`${fd(a,a.slice(0,7)===b.slice(0,7)?{month:undefined}:{})} – ${fd(b)}`;
+const short=(a,b)=>{const o={weekday:undefined};return a.slice(0,7)===b.slice(0,7)?`${+a.slice(8,10)}–${fd(b,o)}`:`${fd(a,o)} – ${fd(b,o)}`};
+const dur=m=>`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`,ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<2880?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+const plus=(d,n)=>new Date(+D(d)+n*864e5).toISOString().slice(0,10);
+const WD=['Su','Mo','Tu','We','Th','Fr','Sa'],ORDER=[1,2,3,4,5,6,0],WL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ALL=[0,1,2,3,4,5,6];
+const AP={TRN:'Torino',MXP:'Malpensa',BGY:'Bergamo',LIN:'Linate'};
+const LEN=[['Fri to Sun',[5],[0],2,2],['Thu to Sun',[4],[0],3,3],['Thu or Fri to Sun',[4,5],[0],2,3],['Fri to Mon',[5],[1],3,3],['3–4 nights, any day',ALL,ALL,3,4],['5–7 nights, any day',ALL,ALL,5,7]];
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x)),flip=(a,x)=>a.includes(x)?a.filter(y=>y!==x):[...a,x];
+const api=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{});const j=await r.json();if(!r.ok)throw Error(j.error||'Something went wrong');return j};
+const today=new Date().toISOString().slice(0,10),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let page='home',addCity=null,places=[],S=null,R=null,city=null,sort='total',pair=null,ideasList=null,busy=false,hasKey=false,shown=8,sel=null,custom=false,filters=false,flash='',watches=[],fresh=true;
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>'#'+hex(a).map((x,i)=>Math.round(x+(hex(b)[i]-x)*t).toString(16).padStart(2,'0')).join('');
+// ---- the plane: the logo in flight, towing the string of its price tag
+const jet=$('#jet'),str=$('#string'),air={mode:'off',s:0,v:150,push:0,tr:[],p:0,goal:0,tail:0,t:0};
+const smooth=(P,n=26)=>{const o=[],N=P.length;for(let i=0;i<N;i++){const[a,b,c,d]=[P[(i+N-1)%N],P[i],P[(i+1)%N],P[(i+2)%N]];for(let k=0;k<n;k++){const t=k/n,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}return o};
+const LOOP=[[.05,.52],[.17,.8],[.32,.74],[.46,.8],[.59,.6],[.585,.22],[.5,.12],[.43,.36],[.51,.74],[.68,.84],[.84,.66],[.95,.38],[.88,.12],[.72,.16],[.56,.4],[.36,.4],[.2,.12],[.08,.2]];
+let ring=null;
+function lap(){const b=$('#stage').getBoundingClientRect(),y=b.top+scrollY;ring=smooth(LOOP.map(([u,v])=>[b.left+u*b.width,y+v*b.height]));let L=0;ring.forEach((p,i)=>{const q=ring[(i+1)%ring.length];p[2]=L;L+=Math.hypot(q[0]-p[0],q[1]-p[1])});ring.L=L}
+function onRing(s){s=(s%ring.L+ring.L)%ring.L;let a=0,b=ring.length-1;while(a<b){const m=(a+b+1)>>1;ring[m][2]<=s?a=m:b=m-1}const p=ring[a],q=ring[(a+1)%ring.length],l=(a+1<ring.length?q[2]:ring.L)-p[2]||1,t=(s-p[2])/l;return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]}
+const put=(x,y,a,k=1)=>{air.x=x;air.y=y;air.a=a;jet.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a*57.296+45).toFixed(1)}) scale(${k})`)},line=P=>str.setAttribute('d',P.length>1?'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'):'');
+function tow(max){const T=air.tr;T.unshift([air.x,air.y]);let L=0,i=1;const o=[T[0]];for(;i<T.length;i++){L+=Math.hypot(T[i][0]-T[i-1][0],T[i][1]-T[i-1][1]);if(L>max)break;const f=L/max;o.push([T[i][0],T[i][1]+f*f*16+Math.sin(L/26-air.t*3)*4*f])}T.length=i;line(o)}
+const wave=(x,b,l,w)=>{const u=(x-l)/w;return b.top+scrollY+b.height*(.5-.3*Math.sin(u*Math.PI*2.5)*(1-.35*u))};
+function fly(now){
+  if(air.mode==='off')return;const dt=Math.min(.05,(now-(air.last||now))/1e3);air.last=now;air.t+=dt;
+  if(air.mode==='cruise'){ // a paper plane: quicker going down, slower going up
+    air.push*=Math.exp(-dt*1.6);air.v+=((165+Math.sin(air.a||0)*95)-air.v)*Math.min(1,dt*2.5);air.s+=(air.v+air.push)*dt;
+    const p=onRing(air.s),q=onRing(air.s+5);put(p[0],p[1],Math.atan2(q[1]-p[1],q[0]-p[0]));tow(innerWidth<620?170:330);
+  }else if(air.mode==='leave'){
+    air.k=Math.min(1,air.k+dt/.95);const u=.3*air.k+.7*air.k**2.4,B=air.B,f=(t,j)=>(1-t)**3*B[0][j]+3*(1-t)**2*t*B[1][j]+3*(1-t)*t*t*B[2][j]+t**3*B[3][j],e=u+.01;
+    put(f(u,0),f(u,1),Math.atan2(f(e,1)-f(u,1),f(e,0)-f(u,0)),1+.5*Math.sin(Math.PI*u));tow(520);
+    if(air.k>=1){air.mode='wait';line([]);air.tr=[]}
+  }else if(air.mode==='cross'){ // the string is the progress bar
+    const b=$('#strip').getBoundingClientRect(),W=b.width,out=air.goal>1;air.goal=out?9:Math.min(.97,air.goal+dt*.012);
+    if(out){air.v+=dt*3200;air.px+=air.v*dt;if(air.px>innerWidth*.8)air.tail+=air.v*dt}else{const x=b.left+W*air.goal;air.px+=(x-air.px)*(1-Math.exp(-dt*1.9))}
+    const x=air.px,y=wave(x,b,b.left,W);put(x,y,Math.atan2(wave(x+4,b,b.left,W)-y,4),.8);const P=[];for(let i=Math.max(0,air.tail);i<x;i+=10)P.push([i,wave(i,b,b.left,W)]);P.push([x,y]);line(P);
+    if(out&&air.tail>innerWidth){air.mode='off';line([]);$('#strip').className=''}
+  }
+  if(air.mode!=='off'&&air.mode!=='wait')requestAnimationFrame(fly);
+}
+const start=m=>{const idle=air.mode==='off'||air.mode==='wait';air.mode=m;if(idle){air.last=0;requestAnimationFrame(fly)}},boost=()=>{air.push=620};
+function cruise(){air.tr=[];line([]);lap();if(calm){air.mode='off';const p=onRing(ring.L*.6),q=onRing(ring.L*.6+5);return put(p[0],p[1],Math.atan2(q[1]-p[1],q[0]-p[0]),1)}air.s=0;air.v=150;start('cruise')}
+function takeOff(){ // swoop over the Search button, then out through the top corner
+  if(calm||air.mode!=='cruise')return Promise.resolve();const g=$('#go').getBoundingClientRect(),y=g.top+scrollY,c=Math.cos(air.a),s=Math.sin(air.a);
+  air.B=[[air.x,air.y],[air.x+c*Math.min(240,innerWidth*.3),air.y+s*Math.min(240,innerWidth*.3)],[g.left-innerWidth*.12,y+150],[innerWidth+110,Math.max(-80,y-460)]];air.k=0;air.mode='leave';document.body.classList.add('leaving');return new Promise(r=>setTimeout(r,640));
+}
+function crossing(){$('#strip').className='on';if(calm){air.mode='off';line([]);return put(-99,-99,0)}const go=()=>{air.tr=[];air.px=-60;air.tail=-60;air.v=300;air.p=0;start('cross')};air.goal=.04;air.mode==='leave'?setTimeout(()=>{if(page==='trips'&&$('#strip').className)go()},360):go()}
+const landed=()=>{air.goal=9;air.v=500;if(calm)$('#strip').className=''};
+addEventListener('resize',()=>{if(page==='home'){if(calm)cruise();else if(air.mode==='cruise'){lap();air.tr=[]}}});
+// ---- pages
+async function show(p){
+  if(p===page&&document.body.classList.contains(p))return;
+  const f=$('#form'),was=page!=='tracked'&&f.isConnected?f.getBoundingClientRect().top:null;
+  page=p;document.body.className=p;for(const x of['home','trips','tracked'])$('#'+x).hidden=x!==p;if(p!=='tracked')place();drawForm();if(p==='tracked')drawWatches();scrollTo(0,0);
+  document.title=p==='trips'?'Your trips | Partiamo':p==='tracked'?'Tracked trips | Partiamo':'Partiamo';
+  if(p==='home')cruise();else if(p==='tracked'||!busy){air.mode='off';line([]);put(-99,-99,0);$('#strip').className=''}
+  if(was!=null&&p!=='tracked'&&!calm)f.animate([{transform:`translateY(${was-f.getBoundingClientRect().top}px)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.3,.8,.2,1)'});
+}
+function place(){const t=page==='trips';$(t?'#slotTrips':'#slotHome').append($('#form'));$('#form').classList.remove('open')}
+const fromHash=()=>({'#trips':'trips','#tracked':'tracked'}[location.hash]||'home'),to=p=>{history.pushState(null,'',p==='home'?location.pathname:'#'+p);return show(p)};
+addEventListener('popstate',async()=>{await show(fromHash());if(page==='trips'&&!R&&!busy)run()});
+// ---- search form
+const defaults=()=>{let y=+today.slice(0,4);if(today>`${y}-03-10`)y++;const near=D(`${y}-02-25`)-D(today)<120*864e5;return{home:'TO',from:near?`${y}-02-25`:plus(today,21),to:near?`${y}-03-31`:plus(today,56),nights:[2,3],outDays:[4,5],inDays:[0],pax:1,bag:false,mix:true,airports:['TRN','MXP','BGY','LIN'],dests:[]}};
+function loadSpec(){let s;try{s=JSON.parse(localStorage.spec)}catch{}S={...defaults(),...s};if(S.from<today){const d=defaults();S.from=d.from;S.to=d.to}}
+const keep=()=>{localStorage.spec=JSON.stringify(S)},name=id=>places.find(p=>p.id===id)?.name||id[0].toUpperCase()+id.slice(1),opts=n=>Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');
+const lenAt=()=>LEN.findIndex(p=>same(S.outDays,p[1])&&same(S.inDays,p[2])&&S.nights[0]===p[3]&&S.nights[1]===p[4]);
+const tog=(k,v,label,on,aria='')=>`<button type="button" class="tog" data-k="${k}" data-v="${v}" ${aria&&`aria-label="${aria}" title="${aria}"`} aria-pressed="${on}">${label}</button>`;
+function drawForm(){
+  $('#chips').innerHTML=S.dests.map(id=>`<button type="button" class="chip" data-rm="${esc(id)}" aria-label="Remove ${esc(name(id))}">${esc(name(id))} <span aria-hidden="true">×</span></button>`).join('');
+  $('#form').classList.toggle('many',S.dests.length>1&&S.dests.map(name).join('').length>14);
+  $('#where').placeholder=S.dests.length?'Add another':'A city, or a few to compare';
+  for(const k of['from','to','pax'])$('#'+k).value=S[k];
+  const at=lenAt();if(at<0)custom=true;$('#len').value=custom?-1:at;$$('.days').forEach(x=>x.hidden=!custom);
+  for(const k of['outDays','inDays'])$('#'+k).innerHTML=ORDER.map(d=>tog(k,d,WD[d],S[k].includes(d),WL[d])).join('');
+  $('#n0').value=S.nights[0];$('#n1').value=S.nights[1];
+  $('#home2').innerHTML=tog('home','TO','Torino',S.home==='TO')+tog('home','MI','Milano',S.home==='MI');
+  $('#aps').innerHTML=Object.entries(AP).map(([k,v])=>tog('airports',k,k==='TRN'?'Caselle':v,S.airports.includes(k),k==='LIN'||k==='TRN'?'':'')).join('');
+  $('#extras').innerHTML=tog('bag',1,'Cabin bag',S.bag)+tog('mix',1,'Return to a different airport',S.mix);
+  $('#filt').hidden=page==='trips'&&!filters;$('#moreBtn').textContent=filters?'Hide filters':`Filters: from ${S.home==='TO'?'Torino':'Milano'}, ${S.airports.length===4?'all airports':S.airports.map(a=>AP[a]).join(', ')||'no airports'}${S.bag?', cabin bag':''}`;$('#moreBtn').setAttribute('aria-expanded',filters);
+  $('#sum').innerHTML=`<span><b>${S.dests.map(name).map(esc).join(', ')||'Where to?'}</b><span class="mut sm">${fd(S.from,{weekday:undefined})} – ${fd(S.to,{weekday:undefined})}, ${S.pax===1?'1 person':S.pax+' people'}</span></span><span>Change</span>`;
+    keep();drawIdeas();
+}
+function setupForm(){
+  $('#n0').innerHTML=$('#n1').innerHTML=opts(14);$('#pax').innerHTML=opts(9);$('#len').innerHTML=LEN.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('')+'<option value="-1">Choose the days…</option>';
+  $('#moreBtn').onclick=()=>{filters=!filters;drawForm()};$('#sum').onclick=()=>{$('#form').classList.add('open');$('#where').focus()};
+  $('#form').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){S.dests=S.dests.filter(x=>x!==r.dataset.rm);drawForm();return $('#where').focus()}
+    const b=e.target.closest('.tog');if(!b)return;const{k,v}=b.dataset;if(k==='home')S.home=v;else if(k==='bag'||k==='mix')S[k]=!S[k];else S[k]=flip(S[k],k==='airports'?v:+v);drawForm();$(`.tog[data-k="${k}"][data-v="${v}"]`).focus()});
+  $('#len').onchange=e=>{const p=LEN[e.target.value];custom=!p;if(p){S.outDays=[...p[1]];S.inDays=[...p[2]];S.nights=[p[3],p[4]]}else filters=true;drawForm()};
+  for(const k of['from','to'])$('#'+k).onchange=e=>{if(!e.target.value)return;S[k]=e.target.value;if(S.to<=S.from&&k==='from')S.to=plus(S.from,28);drawForm()};
+  $('#n0').onchange=e=>{S.nights[0]=+e.target.value;S.nights[1]=Math.max(...S.nights);drawForm()};$('#n1').onchange=e=>{S.nights[1]=+e.target.value;S.nights[0]=Math.min(...S.nights);drawForm()};
+  $('#pax').onchange=e=>{S.pax=+e.target.value;drawForm()};
+  const w=$('#where'),u=$('#sug');let at=0,hits=[];const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ı/g,'i').replace(/ł/g,'l');
+  const close=()=>{u.hidden=true;w.setAttribute('aria-expanded',false);w.removeAttribute('aria-activedescendant')},add=p=>{if(!p)return;if(!S.dests.includes(p.id)){S.dests.push(p.id);boost()}w.value='';close();drawForm();w.focus();$('#chips').scrollLeft=1e4};
+  const draw=()=>{const q=norm(w.value.trim());hits=q?places.filter(p=>!S.dests.includes(p.id)&&(norm(p.name).includes(q)||norm(p.country).startsWith(q)||p.codes.some(c=>c.toLowerCase()===q))).sort((a,b)=>norm(b.name).startsWith(q)-norm(a.name).startsWith(q)).slice(0,7):[];at=Math.min(at,Math.max(0,hits.length-1));if(!q)return close();u.innerHTML=hits.length?hits.map((p,i)=>`<li id="s${i}" role="option" aria-selected="${i===at}" data-i="${i}"><span>${esc(p.name)}</span><span class="mut">${esc(p.country)}</span></li>`).join(''):'<li class="mut">No match. Try the city name in English.</li>';u.hidden=false;w.setAttribute('aria-expanded',true);if(hits.length)w.setAttribute('aria-activedescendant','s'+at)};
+  w.oninput=()=>{at=0;draw()};w.onblur=()=>setTimeout(close,150);u.onmousedown=e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)add(hits[l.dataset.i])};
+  w.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+hits.length)%(hits.length||1);draw()}else if(e.key==='Enter'&&w.value.trim()){e.preventDefault();add(hits[at])}else if(e.key==='Escape')close();else if(e.key==='Backspace'&&!w.value&&S.dests.length){S.dests.pop();drawForm();w.focus()}};
+  $('#form').onsubmit=e=>{e.preventDefault();run()};
+}
+const say=t=>{$('#say').textContent=t;if(t&&page==='trips')$('#form').classList.add('open')};
+// ---- search
+async function run(){
+  if(busy)return;say('');if(!S.dests.length){say('Add a city first'+(page==='home'&&ideasList?.length?', or pick one from the list below.':'.'));return $('#where').focus()}
+  busy=true;$('#go').disabled=true;R=null;city=sel=addCity=null;shown=5;fresh=true;flash='';let err='',notes=[];$('#out').innerHTML='';
+  const asked=fetch('/api/search',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(S)});asked.catch(()=>{});
+  if(page!=='trips'){await takeOff();to('trips')}else $('#form').classList.remove('open');
+  const n=S.dests.map(name);$('#ends').innerHTML=`<span>${S.home==='TO'?'Torino':'Milano'}</span><span id="lmsg" role="status">Ready for take-off</span><span>${n.length>1?n.length+' cities':esc(n[0])}</span>`;crossing();
+  try{
+    const rd=(await asked).body.getReader(),td=new TextDecoder();let buf='',stage=-1,seen='';
+    for(;;){const{done,value}=await rd.read();if(done)break;buf+=td.decode(value,{stream:true});const L=buf.split('\n');buf=L.pop();
+      for(const l of L){const e=JSON.parse(l);
+        if(e.type==='progress'){if(e.msg!==seen){seen=e.msg;stage++}const[a,w]=[[.05,.3],[.35,.35],[.7,.18],[.9,.05]][Math.min(stage,3)];air.goal=Math.max(air.goal,a+w*(e.total?e.done/e.total:0));$('#lmsg').textContent=e.msg}
+        else if(e.type==='note')notes.push(e.msg);else if(e.type==='error')err=e.msg;
+        else if(e.type==='results'){R=e;busy=!e.final;if(R.trips.length||e.final)draw()}}}
+  }catch(x){err='The app lost contact with its server. Check that the Partiamo window is still open.'}
+  busy=false;$('#go').disabled=false;landed();if(R)draw();
+  const P=Object.entries(R?.problems||{}).map(([k,v])=>`${k} ${v}, so some prices may be missing.`);
+  say([err,...(err?[]:[...notes,...P])].filter(Boolean).join(' '));
+}
+const cmp=k=>k==='comfort'?(a,b)=>b.comfort-a.comfort||a.total-b.total:(a,b)=>a[k]-b[k]||a.total-b.total,best=(l,k=sort)=>[...l].sort(cmp(k))[0];
+const SORTS=[['total','Cheapest'],['balance','Best value'],['comfort','Easiest']],word=c=>c>=80?'Easy trip':c>=65?'Fair trip':c>=45?'Tiring trip':'Hard trip';
+function sk(t,o){const d=s=>s.slice(2).replace(/-/g,''),c=R.cities.find(x=>x.id===t.city),z=({paris:'pari',london:'lond'}[c.id]||c.airports[0]).toLowerCase();return`https://www.skyscanner.it/transport/flights/${o}/${z}/${d(t.date)}/${d(t.back)}/?adultsv2=${R.spec.pax}&cabinclass=economy&rtn=1`}
+const fr=(l,back)=>`https://www.ryanair.com/it/it/trip/flights/select?adults=${R.spec.pax}&teens=0&children=0&infants=0&dateOut=${l.dep.slice(0,10)}&dateIn=${back||''}&isConnectedFlight=false&isReturn=${!!back}&discount=0&promoCode=&originIata=${l.from}&destinationIata=${l.to}`;
+const A=(h,t,c='')=>`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(h)}">${t}</a>`;
+function book(t){
+  const s=sk(t,t.out.from==='TRN'?'trn':'mila');if(t.pasted)return A(s,'Open on Skyscanner');
+  if(t.out.airline==='Ryanair'&&t.in.airline==='Ryanair'&&t.out.from===t.in.to&&t.out.to===t.in.from)return A(fr(t.out,t.back),'Flights on Ryanair');
+  const one=(l,w)=>l.airline==='Ryanair'?A(fr(l),`${w} on Ryanair`):l.airline==='Volotea'?A('https://www.volotea.com/',`${w} on Volotea`):A(s,`${w} on Skyscanner`);
+  return one(t.out,'Flight there')+one(t.in,'Flight home');
+}
+const buttons=t=>`<div class="btns">${book(t)}<div class="two">${t.g1.link?A(t.g1.link,'Bus there','line'):''}${t.g2.link?A(t.g2.link,'Bus home','line'):''}</div></div>`;
+const links=t=>`<div class="links sm"><button class="txt" data-share="${esc(t.id)}">Copy for the group</button>${t.pasted?'':`<button class="txt" data-watch="${esc(t.id)}">${watches.some(w=>w.id===wid(t))?'Tracked':'Track price'}</button>`}</div>`,wid=t=>`${t.city}-${t.date}-${t.back}-${R.spec.pax}-${R.spec.home}`;
+const est=g=>g.live||g.fixed?'':'≈ ',bus=g=>g.live?(g.name==='Bus'?`${g.by} bus`:`${g.by} + metro`):g.name;
+const ride=x=>x?'≈ '+eur(x):'price not known';
+// ---- results
+const via=t=>t.out.from===t.in.to?`From ${AP[t.out.from]}`:`Out ${AP[t.out.from]}, back ${AP[t.in.to]}`,low=s=>s[0].toLowerCase()+s.slice(1);
+const bar=(t,max)=>`<span class="bar" aria-hidden="true">${[['f',t.flights],['b',t.bus],['l',t.local],['g',t.bag]].map(([c,v])=>v?`<i class="${c}" style="width:${(v/max*100).toFixed(1)}%"></i>`:'').join('')}</span>`;
+const parts=t=>`flights ${eur(t.flights)}, buses ${eur(t.bus)}${t.local?`, town ${eur(t.local)}`:''}${t.bag?`, bag ${eur(t.bag)}`:''}`;
+const keyLine=l=>`<p class="key sm"><span class="f">Flights</span><span class="b">Buses to and from the airport</span>${l.some(t=>t.local)?'<span class="l">Rides into town</span>':''}${l.some(t=>t.bag)?'<span class="g">Cabin bag</span>':''}</p>`;
+const row=(t,i,max,o)=>`<li><button class="r" ${o.attr} aria-pressed="${o.on}"><span class="n">${i+1}</span><span class="w"><b>${o.title}</b><span class="sm mut">${o.sub}</span></span><span class="m">${bar(t,max)}<span class="sm mut">${parts(t)}</span></span><span class="c sm">${word(t.comfort)}</span><b class="p">${eur(t.total)}</b></button></li>`;
+function detail(t,c){
+  const n=R.spec.pax,prev=R.prev?.[`${t.city}|${t.date}|${t.back}`],same=R.trips.filter(x=>x.city===t.city&&x.date===t.date&&x.back===t.back&&!x.pasted),dp=prev&&!t.pasted&&t.total===best(same,'total').total?t.total-prev.total:0;
+  const w=[...t.warn];if(!t.forGroup)w.push(`This flight price is only confirmed for 1 person, so check it for ${n}`);
+  const at=(h,p,l)=>`<li><b>${hm(h)}${h.slice(0,10)>l.dep.slice(0,10)?'<sup title="next day">+1</sup>':''}</b><span>${esc(p)}</span></li>`,go=(a,b,c='')=>`<li class="go ${c}"><span>${esc(a)}</span><span>${b}</span></li>`;
+  const ride=(g,l,o)=>go(g.live?`${bus(g)}, ${hm(g.busDep)} from ${g.fromStop||'the city'}`:g.name+(g.fixed?'':', usual price'),est(g)+eur(g.price));
+  const leg=o=>{const l=o?t.out:t.in,g=o?t.g1:t.g2,f=go(`${l.airline}, ${dur(l.min)}${l.stops?`, ${l.stops} change${l.stops>1?'s':''}`:''}`,t.pasted?'':eur(l.price),'fl');
+    return`<h3><span>${o?'There':'Back'}, ${fd(l.dep)}</span><span class="sm mut">${dur(o?t.door1:t.door2)} in total</span></h3><ol class="legs">${o?at(t.leaveHome,'Leave home',l)+ride(g,l,1)+at(l.dep,AP[l.from]+' airport',l)+f+at(l.arr,`${t.cityName}, ${l.to}`,l)+go('Into town',ride2(t.local1))+at(t.inCity,'City centre',l):at(t.leaveCity,'Leave the centre',l)+go('To the airport',ride2(t.local2))+at(l.dep,`${t.cityName}, ${l.from}`,l)+f+at(l.arr,AP[l.to]+' airport',l)+ride(g,l,0)+at(t.backHome,'Home',l)}</ol>`};
+  const tip=t.g1.tip||t.g2.tip;
+  return`<div class="stick"><svg class="cord" viewBox="0 0 100 90" aria-hidden="true"><path d="M42 79C34 44 66 40 98 6M42 79C66 66 60 28 98 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><article class="tag ${fresh?'in':''}"><header><h2>${esc(t.cityName)}</h2><p>${span(t.date,t.back)}, ${t.nights} night${t.nights>1?'s':''}</p><div class="price">${eur(t.total)}</div><p class="sm mut">per person, door to door${n>1?`. ${eur(t.total*n)} for ${n}`:''}${t.pasted?'. Flight price from Skyscanner':''}</p>${Math.abs(dp)>=.5?`<p class="sm"><b>${eur(Math.abs(dp))} ${dp<0?'less':'more'} than ${ago(prev.at)}</b></p>`:''}</header>${leg(1)}${leg(0)}${w.length?`<p class="note sm">${w.map(x=>esc(x)+'.').join(' ')}</p>`:''}<p class="sm why"><b>${word(t.comfort)}, ${t.comfort} out of 100.</b> ${t.why.some(x=>x[1].includes('waking'))?'':`About ${Math.round(t.there)} waking hours there. `}${t.why.length?`Points lost for: ${t.why.map(x=>esc(x[1])).join(', ')}.`:''}${t.bag?` The price includes a cabin bag both ways, ≈ ${eur(t.bag)}.`:''}${tip?' '+esc(tip):''}${c.note?' '+esc(c.note):''}</p>${buttons(t)}${links(t)}</article></div>`;
+}
+const ride2=x=>x?'≈ '+eur(x):'price not known';
+function draw(){
+  if(!R)return;const by=R.cities.map(c=>({c,l:R.trips.filter(t=>t.city===c.id)})),ok=by.filter(x=>x.l.length).map(x=>({...x,b:best(x.l)})).sort((a,b)=>cmp(sort)(a.b,b.b)),none=by.filter(x=>!x.l.length),n=R.spec.pax;
+  const other=c=>({city:c.id,cityName:c.name,date:R.pairs[0][0],back:R.pairs[0][1]}),noRow=x=>`<li class="none"><b>${esc(x.c.name)}</b><span class="mut sm">Ryanair and Volotea have no flights on these dates.</span><button class="txt sm" data-add="${esc(x.c.id)}">Try other airlines</button></li>`,more=t=>`<section class="wide" id="airlines"><h2>Other airlines</h2>${airlines(t)}</section>`;
+  if(!ok.length){const c=(none.find(x=>x.c.id===addCity)||none[0]).c;$('#out').innerHTML=`<div class="head"><h1>No flights found</h1></div><ol class="rank">${none.map(noRow).join('')}</ol>${more(other(c))}`;return}
+  if(!ok.some(x=>x.c.id===city))city=ok[0].c.id;
+  const cur=ok.find(x=>x.c.id===city),all=[...cur.l].sort(cmp(sort)),t=all.find(x=>x.id===sel)||all[0],top=ok[0],many=by.length>1,max=l=>Math.max(...l.map(x=>x.total)),list=all.slice(0,shown),nm=esc(cur.c.name);
+  const title={total:many?`${esc(top.c.name)} is cheapest, ${eur(top.b.total)}`:`${nm} from ${eur(top.b.total)}`,balance:many?`${esc(top.c.name)} is the best value, ${eur(top.b.total)}`:`Best value for ${nm}, ${eur(top.b.total)}`,comfort:many?`${esc(top.c.name)} is the easiest, ${eur(top.b.total)}`:`Easiest way to ${nm}, ${eur(top.b.total)}`}[sort];
+  const cal=dates(cur.l,t),aps=airports(cur.l.filter(x=>x.date===t.date&&x.back===t.back),t),x=$('.sc')?.scrollLeft||0;
+  $('#out').innerHTML=`<div class="head"><div><h1>${title}</h1><p class="mut">Per person, from your front door to the city centre and back.</p></div><div class="sort" role="group" aria-label="Rank by">${SORTS.map(([k,v])=>`<button data-sort="${k}" aria-pressed="${sort===k}">${v}</button>`).join('')}</div></div>
+  <div class="cols"><div class="a">${many?`${keyLine(ok.map(x=>x.b))}<ol class="rank big">${ok.map((x,i)=>row(x.b,i,max(ok.map(y=>y.b)),{attr:`data-city="${esc(x.c.id)}"`,on:x.c.id===city,title:esc(x.c.name),sub:span(x.b.date,x.b.back)})).join('')}${none.map(noRow).join('')}</ol>`:''}${many?'':keyLine(list)+trips()}</div>
+  <aside id="detail">${detail(t,cur.c)}</aside>
+  <div class="z">${cal}${aps}${many?`<section><h2>Every trip to ${nm}</h2>${trips()}</section>`:''}</div></div>${more(addCity?other(R.cities.find(c=>c.id===addCity)):t)}`;
+  if(flash)$('#detail').insertAdjacentHTML('afterbegin',`<p class="flash" role="status">${flash}</p>`);
+  if($('.sc'))$('.sc').scrollLeft=x;fresh=false;pin();
+  function trips(){return`<ol class="rank">${list.map((y,i)=>row(y,i,max(list),{attr:`data-trip="${esc(y.id)}"`,on:y.id===t.id,title:span(y.date,y.back),sub:`${via(y)}<br>${hm(y.out.dep)} there, ${hm(y.in.dep)} back${y.pasted?`, ${esc(y.out.airline)}`:''}`})).join('')}</ol>${all.length>shown?`<button class="txt" data-more>Show more of the ${all.length} trips</button>`:''}`}
+}
+const pin=()=>{const k=$('.stick');if(k)k.style.top=Math.min(40,innerHeight-k.offsetHeight-24)+'px'};addEventListener('resize',pin); // a tall tag scrolls to its end, then stays
+function dates(all,t){
+  const m=new Map();for(const x of all){const k=x.date+x.back;if(!m.has(k)||m.get(k).total>x.total)m.set(k,x)}
+  if(m.size<2)return'';
+  const nn=p=>Math.round((D(p[1])-D(p[0]))/864e5),combo=p=>D(p[0]).getUTCDay()+'-'+nn(p),cols=[...new Set(R.pairs.map(combo))].map(k=>k.split('-').map(Number)).sort((a,b)=>a[1]-b[1]||(a[0]+6)%7-(b[0]+6)%7),weekly=cols.length<=6,mon=d=>plus(d,-((D(d).getUTCDay()+6)%7));
+  const C=weekly?cols.map(([w,n])=>({t:`${WL[w].slice(0,3)} to ${WL[(w+n)%7].slice(0,3)}`,f:p=>combo(p)===w+'-'+n})):[...new Set(cols.map(c=>c[1]))].map(n=>({t:`${n} night${n>1?'s':''}`,f:p=>nn(p)===n}));
+  const rowOf=p=>weekly?mon(p[0]):p[0],rows=[...new Set(R.pairs.map(rowOf))].sort(),v=[...m.values()].map(x=>x.total).sort((a,b)=>a-b),lo=v[0],hi=v[Math.floor((v.length-1)*.9)];
+  return`<section><h2>Cheaper dates for ${esc(t.cityName)}</h2><p class="mut">The brighter the cell, the cheaper the trip. Pick one to open it.</p><div class="sc"><table class="cal"><thead><tr><th></th>${C.map(c=>`<th>${c.t}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${weekly?'Week of '+fd(r,{weekday:undefined}):fd(r)}</th>${C.map(c=>{const p=R.pairs.find(p=>rowOf(p)===r&&c.f(p));if(!p)return'<td></td>';const x=m.get(p[0]+p[1]);if(!x)return'<td><i>none</i></td>';const q=hi>lo?Math.min(1,(x.total-lo)/(hi-lo)):0,top=x.total===lo;return`<td><button data-trip="${esc(x.id)}" style="background:${top?'var(--cream)':mix('#2B2D57','#F3E3E2',.34*(1-q))};color:var(${top?'--ink':'--cream'})" aria-pressed="${t.date===p[0]&&t.back===p[1]}" aria-label="${span(p[0],p[1])}, ${eur(x.total)}">${eu0(x.total)}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+}
+function airports(l,t){
+  const g=new Map();for(const x of l){const k=x.out.from+x.in.to;if(!g.has(k)||g.get(k).total>x.total)g.set(k,x)}
+  const r=[...g.values()].sort((a,b)=>a.total-b.total);if(r.length<2)return'';const w=r[0],tk=[...r].sort((a,b)=>a.flights-b.flights)[0];
+  const s=tk!==w&&tk.flights<w.flights?`The cheapest ticket is ${low(via(tk))}, ${eur(tk.flights)}. With buses and transfers added, flying ${low(via(w))} costs ${eur(tk.total-w.total)} less.`:`Flying ${low(via(w))} is cheapest, ${eur(r[1].total-w.total)} less than flying ${low(via(r[1]))}.`;
+  return`<section><h2>${R.spec.home==='TO'?'Torino or Milano?':'Which airport?'}</h2><p class="mut">${span(t.date,t.back)}. ${s}</p><ol class="rank">${r.slice(0,5).map((x,i)=>row(x,i,Math.max(...r.slice(0,5).map(y=>y.total)),{attr:`data-trip="${esc(x.id)}"`,on:x.id===t.id,title:via(x),sub:`${hm(x.out.dep)} there, ${hm(x.in.dep)} back`})).join('')}</ol></section>`;
+}
+const airlines=t=>`<div class="paste" data-city="${esc(t.city)}" data-date="${t.date}" data-back="${t.back}"><p>Partiamo searches Ryanair and Volotea${hasKey?', plus what your Ignav key adds':''}. easyJet, Wizz Air, Vueling and others are on Skyscanner. Bring its page here and every flight gets its bus and full price.</p><ol class="how"><li><span>1. Open <b>${esc(t.cityName)}, ${span(t.date,t.back)}</b> on Skyscanner</span><span class="acts">${A(sk(t,'trn'),'From Torino','line')}${A(sk(t,'mila'),'From Milano','line')}</span></li><li><span>2. When it has loaded, copy the whole page (⌘A, then ⌘C) and paste it here</span><textarea aria-label="Paste the Skyscanner page" placeholder="Paste here"></textarea><span id="pmsg" role="status" class="sm"></span></li></ol></div>`;
+const find=id=>R.trips.find(t=>t.id===id),goTo=s=>$(s)?.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'}),narrow=()=>matchMedia('(max-width:980px)').matches;
+$('#trips').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-add],[data-sort],[data-trip],[data-more],[data-share],[data-watch],button[data-city]');if(!b||b.closest('.paste'))return;const q=b.dataset;if(!q.share&&!q.watch)flash='';
+  const again=s=>$(s)?.focus({preventScroll:true});
+  if(q.add){addCity=q.add;draw();goTo('#airlines')}
+  else if(q.sort){sort=q.sort;city=sel=null;fresh=true;draw();again(`[data-sort="${sort}"]`)}
+  else if(q.trip){const h=b.closest('section')?.querySelector('h2')?.textContent;sel=q.trip;fresh=true;draw();const box=$$('#trips section').find(x=>x.querySelector('h2').textContent===h)||$('#out');box.querySelector(`[data-trip="${CSS.escape(sel)}"]`)?.focus({preventScroll:true});if(narrow())goTo('#detail')}
+  else if('more'in q){shown+=10;draw()}
+  else if(q.city){city=q.city;sel=null;shown=5;fresh=true;draw();again(`[data-city="${CSS.escape(city)}"]`);if(narrow())goTo('#detail')}
+  else if(q.share){const t=find(q.share),n=R.spec.pax,x=`${t.cityName}, ${span(t.date,t.back)}\n${eur(t.total)} each, door to door${n>1?` (${eur(t.total*n)} for ${n})`:''}\n\nThere: ${hm(t.out.dep)} ${AP[t.out.from]} to ${t.out.to}, ${t.out.airline}\nBack: ${hm(t.in.dep)} ${t.in.from} to ${AP[t.in.to]}, ${t.in.airline}\nFlights ${eur(t.flights)}, buses ${eur(t.bus)}, city transfers about ${eur(t.local)}${R.spec.bag?`, bag about ${eur(t.bag)}`:''}\nPrices checked ${new Date(R.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}`;try{await navigator.clipboard.writeText(x);b.textContent='Copied'}catch{prompt('Copy this text',x)}}
+  else if(q.watch){try{watches=await api('/api/watches',{trip:find(q.watch),spec:R.spec});b.textContent='Tracked';nav()}catch(x){b.textContent=x.message}}
+});
+$('#trips').addEventListener('input',async e=>{
+  if(!e.target.matches('.paste textarea')||e.target.value.length<40)return;const c=e.target.closest('.paste').dataset,m=$('#pmsg');m.textContent='Reading the flights and finding buses…';
+  try{const n=await api('/api/paste',{spec:R.spec,city:c.city,date:c.date,back:c.back,text:e.target.value}),old=R.trips.filter(t=>t.city===c.city&&t.date===c.date&&t.back===c.back),before=old.length?Math.min(...old.map(t=>t.total)):null,ids=new Set(n.map(t=>t.id));R.trips=[...R.trips.filter(t=>!ids.has(t.id)),...n];const lo=Math.min(...n.map(t=>t.total));city=c.city;sel=best(n,'total').id;addCity=null;fresh=true;
+    flash=before!=null&&lo>=before-.01?`Added ${n.length} flight option${n.length>1?'s':''}. Your price was already the best.`:before==null?`Added ${n.length} flight option${n.length>1?'s':''} from Skyscanner.`:`Better price found: ${eur(before-lo)} less than before.`;draw();goTo('#detail')}
+  catch(x){m.textContent=x.message}
+});
+// ---- cheapest places for these dates, on the start page
+async function getIdeas(){try{ideasList=await api('/api/ideas',S)}catch{ideasList=null}drawIdeas()}
+function drawIdeas(){const box=$('#ideas');box.innerHTML=ideasList?.length?`<span class="mut">Cheapest on your dates</span>${ideasList.slice(0,6).map(x=>`<button type="button" data-id="${esc(x.id)}" aria-pressed="${S.dests.includes(x.id)}"><b>${esc(x.name)}</b> ≈ ${eu0(x.total)}</button>`).join('')}`:''}
+$('#ideas').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const i=ideasList.find(x=>x.id===b.dataset.id);if(!places.some(p=>p.id===i.id))places.push({id:i.id,name:i.name,country:i.country||'',codes:[i.code]});S.dests=flip(S.dests,i.id);if(S.dests.includes(i.id))boost();say('');drawForm();$(`#ideas [data-id="${CSS.escape(i.id)}"]`)?.focus()});
+let ideaTimer,ideaKey='';const ideasSoon=()=>{const k=JSON.stringify([S.from,S.to,S.nights,S.outDays,S.inDays,S.airports,S.home]);if(k===ideaKey||page!=='home')return;ideaKey=k;clearTimeout(ideaTimer);ideaTimer=setTimeout(getIdeas,900)};
+$('#form').addEventListener('change',ideasSoon);$('#form').addEventListener('click',()=>setTimeout(ideasSoon));
+// ---- tracked trips and about
+const nav=()=>{$('#toTracked').textContent=watches.length?`Tracked trips (${watches.length})`:'Tracked trips'};
+function drawWatches(){nav();$('#watches').innerHTML=watches.length?`<p class="mut">Prices are checked every 3 hours while Partiamo is open.</p><div class="list" style="margin:22px 0">${watches.map(x=>{const a=x.log[0][1],z=x.log.at(-1),d=z[1]-a;return`<div class="rowb"><b style="font-size:20px">${esc(x.cityName)}</b><span class="mut sm">${span(x.date,x.back)}, ${x.spec.pax===1?'1 person':x.spec.pax+' people'}<br>checked ${ago(z[0])}, lowest ${eur(Math.min(...x.log.map(y=>y[1])))}</span><button class="txt sm" data-stop="${esc(x.id)}">Stop</button><span class="p">${eur(z[1])}<br><span class="sm ${Math.abs(d)<.5?'mut':''}" style="white-space:nowrap">${Math.abs(d)<.5?'no change':`${eur(Math.abs(d))} ${d<0?'less':'more'}`}</span></span></div>`}).join('')}</div><button class="btn line" data-check>Check prices now</button>`:`<p class="mut" style="max-width:46ch">Nothing here yet. Open a trip and press “Track price”, and Partiamo will watch it for you while it's open.</p><button class="btn" data-home style="margin-top:22px">Find a trip</button>`}
+$('#watches').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if('home'in b.dataset)return to('home');if('check'in b.dataset){b.disabled=true;b.textContent='Checking…';try{watches=await api('/api/watches/check',{});drawWatches()}catch{b.textContent='Could not check'}}else if(b.dataset.stop){watches=await api('/api/watches/remove',{id:b.dataset.stop});drawWatches()}});
+$('#toTracked').onclick=()=>to('tracked');$('.logo').onclick=e=>{e.preventDefault();to('home')};
+function drawAbout(){$('#about').innerHTML=`<h2 id="abt">About prices</h2><p><b>Live:</b> flights from Ryanair and Volotea, buses from FlixBus and Flibco, read from the companies' public web services.</p><p><b>Estimated, marked ≈:</b> rides at your destination, cabin bags, and any bus not on sale yet. Seats, large bags and hotels are not included. Check the final price before you pay.</p><p><b>Easy or tiring?</b> That depends on early or late hours, total travel time, changes, and how much time you get there.</p><form id="keyf" style="margin-top:20px"><label class="lab" for="key">Optional and untested: an API key from ignav.com to add more airlines</label><div class="pair"><input id="key" type="password" autocomplete="off" placeholder="${hasKey?'Key saved. Leave empty to remove':'API key'}"><button class="btn line">Save</button></div></form><button class="btn" id="shut" style="margin-top:20px">Close</button>`;$('#shut').onclick=()=>$('#about').close();$('#keyf').onsubmit=async e=>{e.preventDefault();hasKey=(await api('/api/settings',{ignavKey:$('#key').value})).hasKey;drawAbout();draw()}}
+$('#toAbout').onclick=()=>{drawAbout();$('#about').showModal()};$('#about').onclick=e=>{if(e.target.id==='about')e.target.close()};
+
+(async()=>{
+  loadSpec();setupForm();place();drawForm();page='';
+  const h=fromHash();if(h==='trips'&&!S.dests.length)history.replaceState(null,'',location.pathname);
+  await show(h==='trips'&&!S.dests.length?'home':h);ideasSoon();if(page==='trips')run();
+  try{const[s,p,w]=await Promise.all([api('/api/settings'),api('/api/places'),api('/api/watches')]);hasKey=s.hasKey;places=p;watches=w}catch{say('Could not reach the app. Is the Partiamo window still open?')}
+  drawForm();nav();if(page==='tracked')drawWatches();if(R)draw();document.fonts?.ready.then(()=>{if(air.mode==='cruise')lap()});
+})();
+</script>
+</body></html>

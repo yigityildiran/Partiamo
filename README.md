@@ -1,1 +1,12 @@
 # Partiamo
+
+Finds the cheapest and most comfortable trip from Torino or Milano, counting flights, the bus to the airport and the ride into the city.
+
+**Start:** double-click `Start.command`. It opens http://localhost:4173. Keep the small window open while you use it. Needs Node.js 20 or newer.
+
+**Edit transfer costs or add cities:** `lib/places.mjs`
+**Your saved data (price history, tracked trips, optional API key):** the `data` folder, only on this computer
+**Design:** `index.html`, with a fallback font in `fonts` for devices without Avenir Next
+**Tests:** `npm test`
+
+Prices come from public Ryanair, Volotea and FlixBus web services. They are unofficial for this use and can change without notice.
