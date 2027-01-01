@@ -13,4 +13,4 @@ Finds the cheapest and most comfortable trip from Torino or Milano, counting fli
 **Design:** `index.html`, with a fallback font in `fonts` for devices without Avenir Next
 **Tests:** `npm test`
 
-Prices come from public Ryanair, Volotea and FlixBus web services. They are unofficial for this use and can change without notice.
+Prices come from public Ryanair, Volotea and FlixBus web services, and from Kiwi.com's public search service for AI assistants (Wizz Air, easyJet and other airlines). They are unofficial for this use and can change without notice.

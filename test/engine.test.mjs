@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { datePairs, cleanSpec, groundLeg, buildTrip, arrivesRight, rightHours, ms } from '../lib/engine.mjs';
 import { CITIES } from '../lib/places.mjs';
+import { readKiwi } from '../lib/sources.mjs';
 import { parsePaste } from '../lib/paste.mjs';
 
 const base = { home: 'TO', from: '2027-02-25', to: '2027-03-31', nights: [2, 3], outDays: [4, 5], inDays: [0], pax: 1, airports: ['TRN', 'MXP', 'BGY'], dests: ['barcelona'] };
@@ -115,6 +116,15 @@ test('by day means in the centre before 20:00 on the day you leave', () => {
   assert.ok(arrivesRight(cleanSpec(base), cph, late) && cleanSpec({ ...base, arrive: 'x' }).arrive === 'any');
   assert.deepEqual(rightHours(day, cph, late), ['00:00', '17:04']);
   assert.deepEqual(rightHours(night, cph, fine), ['17:05', '23:59']);
+});
+test('a Kiwi.com answer is read per person, and bad answers are reported', () => {
+  const it = (price, n, url) => ({ price, bookingUrl: url, baggage: { cabinBag: 0 }, outbound: { from: 'BGY', to: 'BEG', departureTime: '2027-03-04T12:05:00', arrivalTime: '2027-03-04T13:40:00', segments: Array(n).fill({ carrierName: 'Wizz Air Malta' }) } });
+  const sse = r => 'event: message\ndata: ' + JSON.stringify({ result: r }) + '\n\n';
+  const r = readKiwi(sse({ structuredContent: { itineraries: [it(128, 1, 'https://kiwi.com/u/abc'), it(50, 2), it(60, 1, 'javascript:alert(1)')] } }), 4);
+  assert.equal(r.length, 2);
+  assert.deepEqual([r[0].price, r[0].airline, r[0].dep, r[0].seats, r[0].bagIn, r[0].url], [32, 'Wizz Air', '2027-03-04T12:05', 4, false, 'https://kiwi.com/u/abc']);
+  assert.equal(r[1].url, undefined);
+  assert.throws(() => readKiwi(sse({ isError: true, content: [{ text: 'busy' }] }), 1));
 });
 test('only the way there is judged by arrival time', () => {
   const s = cleanSpec({ ...base, arrive: 'day' });
