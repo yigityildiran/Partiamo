@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { datePairs, cleanSpec, groundLeg, buildTrip } from '../lib/engine.mjs';
+import { datePairs, cleanSpec, groundLeg, buildTrip, arrivesRight, rightHours, ms } from '../lib/engine.mjs';
 import { CITIES } from '../lib/places.mjs';
 import { parsePaste } from '../lib/paste.mjs';
 
@@ -42,7 +42,7 @@ test('no fitting bus gives a flagged estimate, never a silent zero', () => {
 test('total is the sum of its parts, and time zones are handled', () => {
   const s = cleanSpec({ ...base, bag: true, dests: ['london'] }), lon = { id: 'london', ...CITIES.london };
   const t = buildTrip(s, lon, F('TRN', 'STN', '2027-03-05T10:00', '2027-03-05T11:00', 20), F('STN', 'TRN', '2027-03-07T18:00', '2027-03-07T21:00', 30), new Map());
-  assert.equal(t.total, 50 + 10.8 + 30 + 48);
+  assert.equal(t.total, 50 + 48); // city rides are never in the price
   assert.equal(t.out.min, 120); assert.equal(t.in.min, 120);
 });
 test('awful hours score lower than good hours', () => {
@@ -107,8 +107,22 @@ test('an English page with AM/PM works too', () => {
   assert.deepEqual([r[0].price, r[0].out.dep, r[0].in.dep, r[0].in.arr, r[0].in.stops, r[0].out.airline], [61, '2027-03-05T19:05', '2027-03-07T09:10', '2027-03-07T12:45', 1, 'easyJet']);
 });
 test('unrelated text gives no flights', () => assert.deepEqual(parsePaste('hello 12:30 TRN nothing here', '2027-03-05', '2027-03-07'), []));
+test('by day means in the centre before 20:00 on the day you leave', () => {
+  const cph = { id: 'copenhagen', ...CITIES.copenhagen }, day = cleanSpec({ ...base, arrive: 'day' }), night = cleanSpec({ ...base, arrive: 'night' });
+  const late = F('BGY', 'CPH', '2027-03-04T21:55', '2027-03-05T00:05', 18), fine = F('BGY', 'CPH', '2027-03-04T14:00', '2027-03-04T16:10', 30), edge = F('BGY', 'CPH', '2027-03-04T17:05', '2027-03-04T19:15', 30);
+  assert.deepEqual([late, fine, edge].map(l => arrivesRight(day, cph, l)), [false, true, false]); // 19:15 + 45 min is exactly 20:00
+  assert.deepEqual([late, fine, edge].map(l => arrivesRight(night, cph, l)), [true, false, true]);
+  assert.ok(arrivesRight(cleanSpec(base), cph, late) && cleanSpec({ ...base, arrive: 'x' }).arrive === 'any');
+  assert.deepEqual(rightHours(day, cph, late), ['00:00', '17:04']);
+  assert.deepEqual(rightHours(night, cph, fine), ['17:05', '23:59']);
+});
+test('only the way there is judged by arrival time', () => {
+  const s = cleanSpec({ ...base, arrive: 'day' });
+  const t = buildTrip(s, bcn, F('BGY', 'BCN', '2027-03-05T10:00', '2027-03-05T11:30', 20), F('BCN', 'BGY', '2027-03-07T22:30', '2027-03-08T00:10', 20), new Map());
+  assert.ok(arrivesRight(s, bcn, t.out)); assert.equal(t.total, 40 + 17 * 2);
+});
 test('buses that are not on sale yet are explained once', () => {
-  const s = cleanSpec(base), rides = new Map([['TO|TRN|2027-03-05', []], ['TRN|TO|2027-03-07', []]]);
-  const t = buildTrip(s, bcn, F('TRN', 'BCN', '2027-03-05T10:00', '2027-03-05T11:30', 20), F('BCN', 'TRN', '2027-03-07T18:00', '2027-03-07T19:30', 20), rides);
+  const s = cleanSpec(base), rides = new Map([['TO|BGY|2027-03-05', []], ['BGY|TO|2027-03-07', []]]);
+  const t = buildTrip(s, bcn, F('BGY', 'BCN', '2027-03-05T10:00', '2027-03-05T11:30', 20), F('BCN', 'BGY', '2027-03-07T18:00', '2027-03-07T19:30', 20), rides);
   assert.equal(t.warn.length, 1); assert.match(t.warn[0], /not on sale yet/);
 });
